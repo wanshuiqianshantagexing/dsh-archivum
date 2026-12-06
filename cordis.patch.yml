@@ -1,0 +1,19 @@
+# dsh-nautilus 的加载层：插入一条 host 插件。
+# 所有可调项都在 config 里；要改就复制这一条到 profile 的 cordis.patch.yml 覆盖 config。
+- insert:
+    - id: nautilus
+      name: dsh-nautilus
+      config:
+        autoRecall: true
+        recallLimit: 4
+        recallMaxChars: 1600
+        autoCapture: true
+        captureMaxChars: 500
+        backfillSessions: 0
+        # 编码流水线：把片段蒸馏成语义事实
+        encode: true
+        encodeDelayMs: 15000
+        encodeBatchTurns: 6
+        encodeMaxFacts: 3
+        # 词面没命中时补一段「其它会话最近动向」
+        digestFallback: true

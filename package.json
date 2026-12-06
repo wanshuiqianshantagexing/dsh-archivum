@@ -1,0 +1,66 @@
+{
+  "name": "dsh-nautilus",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH 的「学习层」可视化工作台：跨会话记忆 + 微聊群 + 任务方案投票 + 受保护协议（终极知识库），装好即在右侧栏得到一个完整面板。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "memory",
+    "cross-session",
+    "workbench",
+    "group-chat",
+    "ui"
+  ],
+  "license": "MIT",
+  "icon": "icon.svg",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib/",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "PUBLISH.md",
+    "scripts/",
+    "installer/"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ],
+      "platform": "web"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NieLingfeng/Nautilus.git"
+  },
+  "homepage": "https://github.com/NieLingfeng/Nautilus#readme",
+  "bugs": {
+    "url": "https://github.com/NieLingfeng/Nautilus/issues"
+  },
+  "scripts": {
+    "release:check": "node scripts/release-check.mjs",
+    "tools:check": "node bench/tools.mjs"
+  },
+  "author": "聂凌锋 + DeepSeek"
+}

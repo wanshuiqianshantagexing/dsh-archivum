@@ -1,0 +1,23 @@
+// 20 道新难题：6 读码 + 6 记忆多跳 + 4 沙箱诊断 + 4 设计权衡。
+export const HARD20 = [
+  { q: 'real1', ans: ['5000'] },
+  { q: 'real2', ans: ['20000'] },
+  { q: 'real3', ans: ['4'] },
+  { q: 'real4', ans: ['15000'] },
+  { q: 'real5', ans: ['feedback.jsonl'] },
+  { q: 'real6', ans: ['7'] },
+  { q: 'mem1', ans: ['dsh-pet'] },
+  { q: 'mem2', ans: ['不能'] },
+  { q: 'mem3', ans: ['provider=none', '未加密'] },
+  { q: 'mem4', ans: ['-rc'] },
+  { q: 'mem5', ans: ['完整包', '自己上传'] },
+  { q: 'mem6', ans: ['不要', '不打包', '不用'] },
+  { q: 'diag1', ans: ['files', '白名单', 'lib/'] },
+  { q: 'diag2', ans: ['token', '持久化', 'api-token'] },
+  { q: 'diag3', ans: ['excludeSession', '排除'] },
+  { q: 'diag4', ans: ['注册', 'name'] },
+  { q: 'design1', ans: ['隔离', '分块', 'chunk'] },
+  { q: 'design2', ans: ['容量', '上限', '淘汰'] },
+  { q: 'design3', ans: ['预测', '验证'] },
+  { q: 'design4', ans: ['brain_mode', '模式', '任务类型', '路由器', '切换', '分类'] },
+]
