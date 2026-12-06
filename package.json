@@ -1,5 +1,5 @@
 {
-  "name": "dsh-nautilus",
+  "name": "dsh-archivum",
   "version": "1.4.0",
   "private": true,
   "type": "module",
@@ -49,14 +49,6 @@
       ],
       "platform": "web"
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/NieLingfeng/Nautilus.git"
-  },
-  "homepage": "https://github.com/NieLingfeng/Nautilus#readme",
-  "bugs": {
-    "url": "https://github.com/NieLingfeng/Nautilus/issues"
   },
   "scripts": {
     "release:check": "node scripts/release-check.mjs",

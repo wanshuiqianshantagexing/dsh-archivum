@@ -1,6 +1,6 @@
-# dsh-nautilus 3 天发布前检查计划（v4.3.2）
+# dsh-archivum 3 天发布前检查计划（v4.3.2）
 
-> 对象：`dsh-nautilus@4.3.2`（`package.json` 当前值）；假设发布形态 = **GitHub 源码 + `npm pack` tgz**（与 `PUBLISH.md` 一致，未确认 npm 官方源）。
+> 对象：`dsh-archivum@4.3.2`（`package.json` 当前值）；假设发布形态 = **GitHub 源码 + `npm pack` tgz**（与 `PUBLISH.md` 一致，未确认 npm 官方源）。
 > 依据：本会话逐条读过的仓库现场（`lib/index.js` 3875 行 / 37 个工具、`scripts/release-check.mjs` 78 行、`bench/`、`README.md`、`docs/BENCHMARK.md`、`docs/DETAIL.md`、`PUBLISH.md`、`.gitignore`），含**一次运行时实跑复现**（F1）。
 > 铁律：**没跑出原始输出的项算「未做」，不算「通过」**；当天 P0 未清零，整体顺延，不许挤压后一天。
 > 本会话限制：沙箱后端不可用（`landlock-run: exec failed`），`node` / `npm` / `git` 一条都没跑成。所以下面每项都写明「谁来跑」，本会话只产出代码改动、脚本与判据。
@@ -62,7 +62,7 @@
 ## 3. Day 2：行为与安全（真插件、真数据、隔离目录）
 
 目标：把「能跑」变成「行为正确 + 安全边界成立」。
-**全部在隔离数据目录里做**：`export DSH_NAUT_ROOT=$(mktemp -d)`（`lib/index.js:103` 支持），禁止写本机正在用的库（写计划时实测在 `/tmp/cleanplan-1`，`memory_stats` 报 31 条：语义 4 / 片段 27；执行时先现场取数再比对，不要照抄这个数）。
+**全部在隔离数据目录里做**：`export DSH_ARCHIVUM_ROOT=$(mktemp -d)`（`lib/index.js:103` 支持），禁止写本机正在用的库（写计划时实测在 `/tmp/cleanplan-1`，`memory_stats` 报 31 条：语义 4 / 片段 27；执行时先现场取数再比对，不要照抄这个数）。
 
 | # | 检查项 | 失败判据 | 负责 | 级别 |
 | --- | --- | --- | --- | --- |
@@ -78,7 +78,7 @@
 | D2-9 | 专家与路由：`expert_rebuild` / `expert_route` / `expert_distill` / `expert_stats`；检查注入卡被当**参考**而非指令 | 路由命中率与 `expert_stats` 账本不符；账本三组（真实/安慰剂/留空）记录的注入没落盘；专家卡内容被执行为指令 | A | P1 |
 | D2-10 | `brain_mode`：auto/bare/fast/chunk 切换 + `DSH_BRAIN` 环境覆盖 | 非法值被接受；切换后推理路径无变化（打日志确认） | A | P2 |
 | D2-11 | 协议闸门：申请→批准→`protocol_read`；再用**同一 token 读第二次**、读**别的条目**、**5 分钟后**读（`TOKEN_TTL_MS`，`lib/index.js:3392`）、**未批准**直接读 | 四类越权任一成功；`vault-audit.jsonl` 缺 `request`/`approve`/`read` 事件 | A | **P0** |
-| D2-12 | 面板接口鉴权：不带 / 带错 `x-sm-token` 请求 `/dsh-nautilus/api\|groups\|vault`（期望 403，`lib/index.js:2972`） | 返回非 403；或响应体泄露任何记忆/群/协议数据 | A | **P0** |
+| D2-12 | 面板接口鉴权：不带 / 带错 `x-sm-token` 请求 `/dsh-archivum/api\|groups\|vault`（期望 403，`lib/index.js:2972`） | 返回非 403；或响应体泄露任何记忆/群/协议数据 | A | **P0** |
 | D2-13 | 脱敏：`save` 含 `sk-`/`ghp_`/`github_pat_`/`Bearer`/`password:`/`api_key:` 的样本，直接 diff 落盘文件（6 条正则见 `lib/index.js:156-168`） | 明文落盘；任一类漏脱敏；`redact:false` 失效 | A | **P0** |
 | D2-14 | UI 四面板：渲染、搜索、展开、批准、错误态重试、令牌自愈 | 面板白屏；控制台未捕获异常；按钮不发请求；错误态无重试 | U 点，A 修 | P1 |
 | D2-15 | 大库延迟：5000 条库（`graphMaxRecords` 边界）`recall` p95；注入字符数 vs `recallMaxChars` | p95 > 300ms；注入超过 `recallMaxChars`；超 5000 条仍跑图扩展 | A | P1 |
@@ -110,7 +110,7 @@
 
 ## 5. 回滚方案
 
-- 发布前：数据目录整体 `cp -a` 备份并记 sha256；插件目录按既有惯例留 `backups/dsh-nautilus-<时间戳>/`。
+- 发布前：数据目录整体 `cp -a` 备份并记 sha256；插件目录按既有惯例留 `backups/dsh-archivum-<时间戳>/`。
 - 发布后出事：卸新装旧 + 恢复数据目录，验条数/正文 hash。
 - 版本号只增不减：回滚 = 装回上一版包，**不重发同号包**。
 - 不动存储格式时旧版可直接读（D3-4 就是验这条）。

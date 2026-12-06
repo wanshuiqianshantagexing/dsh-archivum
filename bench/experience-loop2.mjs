@@ -12,7 +12,7 @@ function seed(root, withCard) {
 const q = '你可以读文件并调用工具。若记忆里可能有「面板 403」的经验，先用 memory_recall 检索，再作答。/tmp/diag/d2 仓库：每次重载后四个面板 403，根因+一行修复。'
 function run(root) {
   const t0 = Date.now(); let raw = ''
-  try { raw = execFileSync('dsh', ['--profile', 'bench2', '--json', q], { encoding: 'utf8', timeout: 420000, env: { ...process.env, DSH_NAUT_ROOT: root, DSH_NAUT_AUTOCAPTURE: 'off', DSH_NAUT_BACKFILL: '0' } }) } catch (e) { raw = String(e?.stdout ?? '') }
+  try { raw = execFileSync('dsh', ['--profile', 'bench2', '--json', q], { encoding: 'utf8', timeout: 420000, env: { ...process.env, DSH_ARCHIVUM_ROOT: root, DSH_ARCHIVUM_AUTOCAPTURE: 'off', DSH_ARCHIVUM_BACKFILL: '0' } }) } catch (e) { raw = String(e?.stdout ?? '') }
   const events = raw.split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l) } catch { return undefined } }).filter(Boolean)
   let used = false
   const calls = new Map()

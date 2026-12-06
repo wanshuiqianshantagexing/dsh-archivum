@@ -4,7 +4,7 @@ import { HELDOUT } from './agent-questions.mjs'
 const profile = process.argv[2] ?? 'headless'
 let score = 0
 for (const [index, item] of HELDOUT.entries()) {
-  const prompt = '你可以使用工具读取 /root/bigfatfish-1/dsh-nautilus 目录下的源码与脚本。回答：' + item.q + ' 只给一句话答案。'
+  const prompt = '你可以使用工具读取 /root/bigfatfish-1/dsh-archivum 目录下的源码与脚本。回答：' + item.q + ' 只给一句话答案。'
   let answer = ''
   let error = ''
   try {

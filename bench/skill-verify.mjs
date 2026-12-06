@@ -23,8 +23,8 @@ for (let i = 1; i <= runs; i += 1) {
 const okCount = results.filter((r) => r.ok).length
 const avg = Math.round(results.reduce((sum, r) => sum + r.ms, 0) / results.length)
 console.log(`evidence=${okCount}/${runs} avg=${(avg / 1000).toFixed(0)}s card=${card || '-'}`)
-const skillRoot = process.env.DSH_NAUT_ROOT || '/root/.dsh/nautilus'
-const envHash = createHash('sha1').update(String(skillRoot) + '|' + process.version + '|' + String(process.env.DSH_WM_CAP ?? '4') + '|' + (process.env.DSH_NAUT_TOOLS === 'full' ? 'full' : 'core')).digest('hex').slice(0, 12)
+const skillRoot = process.env.DSH_ARCHIVUM_ROOT || '/root/.dsh/archivum'
+const envHash = createHash('sha1').update(String(skillRoot) + '|' + process.version + '|' + String(process.env.DSH_WM_CAP ?? '4') + '|' + (process.env.DSH_ARCHIVUM_TOOLS === 'full' ? 'full' : 'core')).digest('hex').slice(0, 12)
 const record = { card, task, expect, runs, okCount, evidence: okCount + '/' + runs, avgMs: avg, envHash, at: Date.now(), results }
-const path = '/root/.dsh/nautilus/skill-evidence.jsonl'
+const path = '/root/.dsh/archivum/skill-evidence.jsonl'
 try { fs.appendFileSync(path, JSON.stringify(record) + '\n') } catch {}

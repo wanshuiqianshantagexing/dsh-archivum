@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
-$Host.UI.RawUI.WindowTitle = 'Nautilus 1.4.0 一键安装'
+$Host.UI.RawUI.WindowTitle = 'Archivum 1.4.0 一键安装'
 Write-Host '==========================================' -ForegroundColor Cyan
-Write-Host '  Nautilus 1.4.0 · 独立工作台窗口 一键安装' -ForegroundColor Cyan
+Write-Host '  Archivum 1.4.0 · 独立工作台窗口 一键安装' -ForegroundColor Cyan
 Write-Host '==========================================' -ForegroundColor Cyan
 Write-Host ''
 
@@ -28,18 +28,18 @@ if (-not (Have 'dsh')) {
 Write-Host ('dsh 版本: ' + (& dsh --version)) -ForegroundColor Green
 
 # 3) 插件包：优先同目录 tgz
-$tgz = Get-ChildItem -Path $PSScriptRoot -Filter 'dsh-nautilus-*.tgz' -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 1
+$tgz = Get-ChildItem -Path $PSScriptRoot -Filter 'dsh-archivum-*.tgz' -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 1
 $installed = (& dsh plugin --profile web list 2>$null | Out-String)
-if ($installed -notmatch 'nautilus') {
+if ($installed -notmatch 'archivum') {
   if ($tgz) {
     Write-Host ('安装插件: ' + $tgz.Name) -ForegroundColor Yellow
     & dsh plugin --profile web add $tgz.FullName
   } else {
-    Write-Host '同目录没有 tgz，尝试从 npm 安装 dsh-nautilus ...' -ForegroundColor Yellow
-    & dsh plugin --profile web add dsh-nautilus
+    Write-Host '同目录没有 tgz，尝试从 npm 安装 dsh-archivum ...' -ForegroundColor Yellow
+    & dsh plugin --profile web add dsh-archivum
   }
 } else {
-  Write-Host '检测到已安装 nautilus；如需升级，先执行: dsh plugin --profile web remove dsh-nautilus' -ForegroundColor DarkGray
+  Write-Host '检测到已安装 archivum；如需升级，先执行: dsh plugin --profile web remove dsh-archivum' -ForegroundColor DarkGray
 }
 
 # 4) 启动 web 并等待端口
@@ -57,7 +57,7 @@ $url = 'http://127.0.0.1:3080'
 Start-Process $url
 Write-Host ''
 Write-Host '完成！浏览器已打开。' -ForegroundColor Green
-Write-Host '看这里：右侧栏 →「Nautilus」标签，默认就是工作台总览。'
-Write-Host ('白箱页面: ' + $url + '/dsh-nautilus/whitebox')
+Write-Host '看这里：右侧栏 →「Archivum」标签，默认就是工作台总览。'
+Write-Host ('白箱页面: ' + $url + '/dsh-archivum/whitebox')
 Write-Host '注意：启动 DSH 的窗口不要关，关了网页就停了。' -ForegroundColor Yellow
 Read-Host '按回车关闭本窗口'

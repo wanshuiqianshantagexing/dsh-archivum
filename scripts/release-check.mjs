@@ -49,7 +49,7 @@ check('README 不承诺「已加密」', () => {
 check('打包产物干净', () => {
   const raw = execFileSync('npm', ['pack', '--dry-run', '--json'], { encoding: 'utf8' })
   const files = JSON.parse(raw)[0].files.map((item) => item.path)
-  const bad = files.filter((name) => /\.jsonl$|\.tgz$|^nautilus\/|^node_modules\//.test(name))
+  const bad = files.filter((name) => /\.jsonl$|\.tgz$|^archivum\/|^node_modules\//.test(name))
   if (bad.length > 0) throw new Error('包含运行时数据/缓存：' + bad.join(','))
   for (const name of ['lib/index.js', 'lib/client.js', 'lib/graph.js']) {
     if (!files.includes(name)) throw new Error('包里缺 ' + name)

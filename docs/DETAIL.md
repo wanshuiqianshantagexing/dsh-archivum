@@ -1,4 +1,4 @@
-# 共享记忆（dsh-nautilus v4）
+# 共享记忆（dsh-archivum v4）
 
 v4 在 v2 的基础上增加了实体图扩展、三因子召回、新旧事实裁决、方案聚合与反思层（见 ARCHITECTURE.md）。
 
@@ -53,10 +53,10 @@ v4 在 v2 的基础上增加了实体图扩展、三因子召回、新旧事实�
 - 每条卡片显示层级、kind、更新时间、标签与实体，支持**就地编辑**和**删除**；
 - 顶部统计行显示总条数、两层数量、覆盖会话数。
 
-面板通过宿主插件的 HTTP 接口读写：`/dsh-nautilus/api`，鉴权用启动时随机生成、
+面板通过宿主插件的 HTTP 接口读写：`/dsh-archivum/api`，鉴权用启动时随机生成、
 经 `webServer.tapIndex` 注入页面的 `x-sm-token`。
 
-**令牌自愈**：面板启动时先读 `globalThis.__NAUTILUS__`；如果当前页面是在插件启用前打开的
+**令牌自愈**：面板启动时先读 `globalThis.__ARCHIVUM__`；如果当前页面是在插件启用前打开的
 （被 HMR 直接补了模块、没有注入脚本），就同源重新拉一次首页，从 HTML 里把令牌抠出来，
 不需要用户手动刷新。取不到时显示带「重试」按钮的错误态，而不是静默无响应。
 
@@ -67,8 +67,8 @@ v4 在 v2 的基础上增加了实体图扩展、三因子召回、新旧事实�
 - 工具：`group_post`（发消息，`kind` 支持 message/idea/claim/report/note）、
   `group_read`（读最近消息）、`group_list`（列房间与最后一条）。
 - 右侧栏「微聊群」标签：房间切换、消息流（3 秒轮询）、输入框直接发言。
-- 接口：`/dsh-nautilus/groups`（`rooms` / `messages` / `send`），与记忆接口共用令牌。
-- 消息落盘在 `<DSH_HOME>/nautilus/groups.jsonl`，单文件按房间分流，最多保留 2 万条。
+- 接口：`/dsh-archivum/groups`（`rooms` / `messages` / `send`），与记忆接口共用令牌。
+- 消息落盘在 `<DSH_HOME>/archivum/groups.jsonl`，单文件按房间分流，最多保留 2 万条。
 - 用户消息以「你」署名，会话消息以「目录短名#会话尾号」署名，方便认人。
 
 ## 任务方案（每会话三份 + 投票 + 用户指令）
@@ -83,22 +83,22 @@ v4 在 v2 的基础上增加了实体图扩展、三因子召回、新旧事实�
 - 右侧栏「任务方案」标签：任务切换、每份方案一张卡片（标签色区分、标题 + 一句话说明）、
   「展开 ▼」显示好处/代价/推荐理由与该方案的投票记录、底部输入框直接「下达指令」（每 5 秒轮询刷新）。
 
-接口：`/dsh-nautilus/groups` 新增 `tasks` / `task` / `directive` 三个动作，同一令牌鉴权。
+接口：`/dsh-archivum/groups` 新增 `tasks` / `task` / `directive` 三个动作，同一令牌鉴权。
 
 > 改动客户端代码后需要刷新页面，标签才会出现在右侧栏。
 
 ## 存储
 
-`<DSH_HOME>/nautilus/memories.jsonl`，一行一条。v1 记录在加载时自动补 `layer`/`entities`
+`<DSH_HOME>/archivum/memories.jsonl`，一行一条。v1 记录在加载时自动补 `layer`/`entities`
 （旧的 `note` 归入语义层、`trace` 归入片段层），不需要手动迁移。超过 `maxRecords` 后重写为最近的这些条。
 
 ## 配置
 
-在 profile 的 `cordis.patch.yml` 里覆盖 `nautilus` 行的 `config`：
+在 profile 的 `cordis.patch.yml` 里覆盖 `archivum` 行的 `config`：
 
 | 键 | 默认 | 说明 |
 | --- | --- | --- |
-| `root` | `<DSH_HOME>/nautilus` | 记忆库目录 |
+| `root` | `<DSH_HOME>/archivum` | 记忆库目录 |
 | `autoRecall` / `recallLimit` / `recallMaxChars` | `true` / `4` / `1600` | 每轮自动召回开关、条数、注入字符上限 |
 | `autoCapture` / `captureMaxChars` | `true` / `500` | 每轮自动留痕及其截断 |
 | `captureSubagents` | `false` | 子代理会话是否留痕 |
@@ -129,7 +129,7 @@ v4 在 v2 的基础上增加了实体图扩展、三因子召回、新旧事实�
 用户本人在面板里读正文走 `readAsOwner`，不需要申请，但同样留审计。
 提醒点：会话文本命中某条协议的 `keys` 时，注入一行「这里有受保护条目」的提示，只给标题，不给正文。
 
-**接口**：`/dsh-nautilus/vault`，动作 `list` / `requests` / `read` / `audit` / `save` / `delete` / `approve` / `deny`，同一令牌鉴权。
+**接口**：`/dsh-archivum/vault`，动作 `list` / `requests` / `read` / `audit` / `save` / `delete` / `approve` / `deny`，同一令牌鉴权。
 
 **本机档位**：`provider: none`（无系统钥匙串），正文未加密，面板顶部常驻标注；跨平台方案见
 [docs/PROTOCOL.md](PROTOCOL.md)。

@@ -23,7 +23,7 @@ const expected = [
   'plan_submit', 'plan_read', 'plan_vote', 'plan_directive', 'plan_aggregate',
   'protocol_list', 'protocol_request', 'protocol_read',
 ]
-if (process.env.DSH_NAUT_TOOLS !== 'full') {
+if (process.env.DSH_ARCHIVUM_TOOLS !== 'full') {
   const core = ['memory_save', 'memory_recall', 'expert_route', 'group_post', 'group_read', 'plan_read', 'brain_mode']
   expected.splice(0, expected.length, ...core)
 }

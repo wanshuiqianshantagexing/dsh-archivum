@@ -12,7 +12,7 @@ const q = '你可以读文件。回忆一下排查方法，然后作答。/tmp/d
 function run(root) {
   const t0 = Date.now()
   let out = ''
-  try { out = execFileSync('dsh', ['--profile', 'bench2', q], { encoding: 'utf8', timeout: 420000, env: { ...process.env, DSH_NAUT_ROOT: root, DSH_NAUT_AUTOCAPTURE: 'off', DSH_NAUT_BACKFILL: '0' } }) } catch {}
+  try { out = execFileSync('dsh', ['--profile', 'bench2', q], { encoding: 'utf8', timeout: 420000, env: { ...process.env, DSH_ARCHIVUM_ROOT: root, DSH_ARCHIVUM_AUTOCAPTURE: 'off', DSH_ARCHIVUM_BACKFILL: '0' } }) } catch {}
   return { out, ms: Date.now() - t0 }
 }
 seed('/tmp/exp-with', true); seed('/tmp/exp-without', false)

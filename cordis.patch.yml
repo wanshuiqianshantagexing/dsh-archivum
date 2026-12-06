@@ -1,8 +1,8 @@
-# dsh-nautilus 的加载层：插入一条 host 插件。
+# dsh-archivum 的加载层：插入一条 host 插件。
 # 所有可调项都在 config 里；要改就复制这一条到 profile 的 cordis.patch.yml 覆盖 config。
 - insert:
-    - id: nautilus
-      name: dsh-nautilus
+    - id: archivum
+      name: dsh-archivum
       config:
         autoRecall: true
         recallLimit: 4

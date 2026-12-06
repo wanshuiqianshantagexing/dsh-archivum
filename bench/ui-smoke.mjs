@@ -41,18 +41,18 @@ window.fetch = async (url, options = {}) => {
   const u = String(url)
   calls.push({ url: u, method: options.method || 'GET', body: options.body })
   const json = (value) => ({ ok: true, status: 200, json: async () => value })
-  if (u.includes('/dsh-nautilus/api')) {
+  if (u.includes('/dsh-archivum/api')) {
     if (u.includes('action=list')) return json({ stats: { total: 2, semantic: 1, episodic: 1, sessions: 1 }, items: memoryItems })
     if (u.includes('action=update') || u.includes('action=delete') || u.includes('action=encode')) return json({ ok: true, stats: { total: 2, semantic: 1, episodic: 1, sessions: 1 }, added: 1, merged: 0 })
   }
-  if (u.includes('/dsh-nautilus/groups')) {
+  if (u.includes('/dsh-archivum/groups')) {
     if (u.includes('action=rooms')) return json({ rooms: groupRooms })
     if (u.includes('action=messages')) return json({ room: 'bigfatfish-1', items: groupMsgs })
     if (u.includes('action=tasks')) return json({ tasks })
     if (u.includes('action=task')) return json(taskView)
     if (u.includes('action=send') || u.includes('action=directive')) return json({ ok: true })
   }
-  if (u.includes('/dsh-nautilus/vault')) {
+  if (u.includes('/dsh-archivum/vault')) {
     if (u.includes('action=list')) return json({ provider: 'none', entries: vaultEntries })
     if (u.includes('action=requests')) return json({ requests: vaultRequests })
     if (u.includes('action=read')) return json({ id: 'v1', title: '发布约定', body: '第一条\n第二条' })
@@ -62,7 +62,7 @@ window.fetch = async (url, options = {}) => {
   }
   return { ok: false, status: 404, json: async () => ({ error: 'not found' }) }
 }
-window.__NAUTILUS__ = { base: '/dsh-nautilus/api', token: 'test-token' }
+window.__ARCHIVUM__ = { base: '/dsh-archivum/api', token: 'test-token' }
 window.confirm = () => true
 
 // ── 捕获注册 ─────────────────────────────────────────────
@@ -79,7 +79,7 @@ window.__ModuleLoader__ = {
 }
 const code = fs.readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')
 window.eval(code)
-console.log('bridge in window:', typeof window.__NAUTILUS__ === 'object')
+console.log('bridge in window:', typeof window.__ARCHIVUM__ === 'object')
 const mod = loaded[0]
 console.log('client loaded:', !!mod?.apply)
 
@@ -131,7 +131,7 @@ for (const key of bodies) {
 console.log(JSON.stringify(report, null, 2))
 
 // 记忆面板：点搜索、点展开、点删除
-const mem = components['sidebar.right.pane.tab|dsh-nautilus']
+const mem = components['sidebar.right.pane.tab|dsh-archivum']
 if (mem) {
   const { host, root } = await render(mem)
   await act(async () => { clickByText(host, '搜索'); await tick() })
@@ -143,7 +143,7 @@ if (mem) {
 }
 
 // 任务面板：点展开
-const tsk = components['sidebar.right.pane.tab|dsh-nautilus/tasks']
+const tsk = components['sidebar.right.pane.tab|dsh-archivum/tasks']
 if (tsk) {
   const { host, root } = await render(tsk)
   const before = host.textContent.includes('推荐理由')
@@ -158,7 +158,7 @@ if (tsk) {
 }
 
 // 协议面板：点批准
-const vault = components['sidebar.right.pane.tab|dsh-nautilus/vault']
+const vault = components['sidebar.right.pane.tab|dsh-archivum/vault']
 if (vault) {
   const { host, root } = await render(vault)
   const clicked = clickByText(host, '批准')

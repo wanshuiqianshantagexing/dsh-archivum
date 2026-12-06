@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Nautilus",
-    "description": "A visual learning layer for DSH: after installation, a Nautilus workbench appears in the right sidebar with live readings for cross-session memory, group chat, task plans, and protected protocols. Search, edit, and delete memories, consolidate them into semantic facts, post in the room, send task directives, and approve AI requests to read protected entries. Data stays in ~/.dsh/nautilus on this machine; protocol bodies are stored unencrypted by default and every AI read requires your approval.",
+    "title": "Archivum",
+    "description": "A visual learning layer for DSH: after installation, a Archivum workbench appears in the right sidebar with live readings for cross-session memory, group chat, task plans, and protected protocols. Search, edit, and delete memories, consolidate them into semantic facts, post in the room, send task directives, and approve AI requests to read protected entries. Data stays in ~/.dsh/archivum on this machine; protocol bodies are stored unencrypted by default and every AI read requires your approval.",
     "detail": "docs/PREVIEW.md"
   }
 }

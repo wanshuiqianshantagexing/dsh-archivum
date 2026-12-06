@@ -1,12 +1,12 @@
 # 用 GitHub REST API 发布一个 Release 并上传附件。
 # 用法（PowerShell）:
 #   $env:GH_TOKEN = "github_pat_xxx"
-#   .\publish-github.ps1 -Repo "NieLingfeng/Nautilus" -Tag "v1.4.0" -Tgz "C:\path\dsh-nautilus-1.4.0.tgz"
+#   .\publish-github.ps1 -Repo "NieLingfeng/Archivum" -Tag "v1.4.0" -Tgz "C:\path\dsh-archivum-1.4.0.tgz"
 param(
   [Parameter(Mandatory=$true)][string]$Repo,
   [Parameter(Mandatory=$true)][string]$Tag,
   [Parameter(Mandatory=$true)][string]$Tgz,
-  [string]$Title = "Nautilus $Tag",
+  [string]$Title = "Archivum $Tag",
   [string]$BodyFile = ""
 )
 $ErrorActionPreference = "Stop"

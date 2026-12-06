@@ -15,11 +15,11 @@ git ls-files | grep -E '\.(jsonl|tgz|log)$|api-token' && echo "有运行时数�
 ## 推送到 GitHub
 
 ```bash
-cd dsh-nautilus
+cd dsh-archivum
 git init -b main
 git add -A
 git status --short
-git commit -m "dsh-nautilus v1.4.0: workbench window, session view, desktop token fix"
+git commit -m "dsh-archivum v1.4.0: workbench window, session view, desktop token fix"
 git remote add origin git@github.com:<账号>/<仓库名>.git
 git push -u origin main
 ```
@@ -36,7 +36,7 @@ npm pack
 
 ```powershell
 $env:GH_TOKEN = "github_pat_xxx"
-.\scripts\publish-github.ps1 -Repo "<账号>/<仓库名>" -Tag "v1.4.0" -Tgz "<插件包路径>\dsh-nautilus-1.4.0.tgz"
+.\scripts\publish-github.ps1 -Repo "<账号>/<仓库名>" -Tag "v1.4.0" -Tgz "<插件包路径>\dsh-archivum-1.4.0.tgz"
 ```
 
 ## 别人怎么装
@@ -45,4 +45,4 @@ $env:GH_TOKEN = "github_pat_xxx"
 dsh plugin --profile <profile> add github:<账号>/<仓库名>
 ```
 
-装完重启 DSH：右侧栏「Nautilus」→「打开工作台」。
+装完重启 DSH：右侧栏「Archivum」→「打开工作台」。
