@@ -135,7 +135,7 @@ dsh plugin --profile <profile> add github:NieLingfeng/Archivum
 
 ## 安全说明
 
-**archivum 相对上游 Nautilus 的安全修复（2026-12）**：原版把 `x-sm-token` 经 `/dsh-nautilus/token` 路由以 `CORS *` 下发，浏览器里任意 http 网页都能跨域套取令牌，进而读协议正文、自批读取申请。archivum 移除了全局 CORS `*`，`/token`、whitebox 与全部数据路由加**同源闸门**（无 Origin / Electron `null` / 同源 Origin 放行，其余 403），面板令牌改为优先取宿主首页注入的 `__ARCHIVUM__` 全局量。
+**archivum 相对上游 Nautilus 的安全修复（2026-12）**：上游把 `x-sm-token` 经 `/dsh-nautilus/token` 路由以 `CORS *` 下发，跨域网页可套取令牌进而越权访问协议正文（细节已私下报告上游，修复发布后此处再展开）。archivum 移除了全局 CORS `*`，`/token`、whitebox 与全部数据路由加**同源闸门**（无 Origin / Electron `null` / 同源 Origin 放行，其余 403），面板令牌改为优先取宿主首页注入的 `__ARCHIVUM__` 全局量。
 
 **加密档位（`vaultProvider`）**：
 - `passphrase` —— 口令经 scrypt(N=2^14) 派生密钥，正文 AES-256-GCM 加密；口令来自环境变量（默认 `DSH_VAULT_PASSPHRASE`），不落盘。首次以 passphrase 档启动会把遗留明文正文自动重密封。
