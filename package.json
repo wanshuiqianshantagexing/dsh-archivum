@@ -1,6 +1,6 @@
 {
   "name": "dsh-archivum",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "description": "DSH 的「学习层」可视化工作台：跨会话记忆 + 微聊群 + 任务方案投票 + 受保护协议（终极知识库），装好即在右侧栏得到一个完整面板。",

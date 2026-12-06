@@ -59,6 +59,7 @@
 - 新旧事实裁决：编码器可声明 `supersedes`，旧记录降权并强制排在替代者之后，面板可恢复。
 - 方案聚合 `plan_aggregate`：MoA 式分层聚合，保留少数意见原文。
 - 反思层 `memory_reflect`：按实体簇合成洞察，要求至少两条来源支撑、非复述、非重复。
+- 遗忘曲线：长期不被召回的记忆按半衰期降权（召回即续命），闲置低重要度事实自动进冷存档 `memory_archive`（不删除，可复活）；编码流水线发现新旧事实数字/版本矛盾时给旧记录打【待确认】标，召回时降权并提示，不硬裁决。
 - 消融基准与 UI 冒烟脚本在 `bench/`，结果见 `docs/BENCHMARK.md`。
 
 **5. 秘密协议 / 终极知识库**
@@ -117,6 +118,9 @@ dsh plugin --profile <profile> add github:NieLingfeng/Archivum
 | `promptSection` | `true` | 是否注入提示段 |
 | `graph` / `graphHops` / `graphSeeds` / `graphMaxRecords` | `true` / `1` / `8` / `5000` | 实体图扩展与规模上限 |
 | `importance` / `supersedePenalty` | `true` / `true` | 三因子召回与新旧裁决（消融可关） |
+| `decay` / `decayHalfLifeDays` | `true` / `45` | 遗忘曲线：按闲置天数对召回分降权（重要性 ≥8 半衰期 ×4；被召回即续命） |
+| `archiveIdleDays` | `120` | 闲置多少天后低重要度语义事实自动进冷存档（不删除） |
+| `reviewLowSim` | `0.62` | 矛盾启发下限：相似度达该值但未到合并阈值、且数字/版本不同 → 旧记录标记【待确认】 |
 | `reflect` / `reflectMinCluster` / `reflectMaxClusters` | `true` / `3` / `2` | 反思层 |
 | `redact` | `true` | 落盘前对疑似密钥/口令脱敏 |
 | `captureSubagents` / `digestFallback` | `false` / `true` | 子代理留痕、未命中动向摘要 |
